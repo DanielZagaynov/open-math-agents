@@ -1,0 +1,5 @@
+'Erdos373Block.exists_pow_dvd_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos373Block.factorial_divisor_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos373Block.prime_power_of_factorial_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos373Block.nine_term_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+[leanrun exit code: 0]

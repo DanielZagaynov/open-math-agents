@@ -62,3 +62,7 @@ Here $M>10^{120}$, so at most one candidate per residue lies in $[9,10^{120}]$. 
 | 47 | 0 |
 
 It follows that $101!\nmid B_n$ for every $9\le n\le10^{120}$, which excludes any additional solution. Run `python all_gaps.py` to reproduce the counts and the rational estimates. The verifier also compares the residue algorithm with direct enumeration on four small examples and checks the four factorial identities exhaustively at $n=9,10,16$. A second implementation, `python check_join.py`, generates residues recursively for two interleaved groups of six primes, then solves a two-modulus CRT equation for each admissible pair. It reproduces all four counts.
+
+## Lean verification of the congruence
+
+For every block length, the Lean kernel verifies the congruence used by the sieve. If a factorial divides a block of consecutive positive integers, each required prime power divides a single member of the block after allowing for the factors contributed by the other members. The resulting restriction on the endpoint modulo that prime power is the condition tested in the Python verifier. The Lean source proves this for arbitrary primes and all admissible factorials, block lengths and endpoints. Its final theorem gives the fifteen explicit congruences used for the block of nine. [Lean source](BlockValuation.lean) · [Kernel output](block-axioms.txt)
