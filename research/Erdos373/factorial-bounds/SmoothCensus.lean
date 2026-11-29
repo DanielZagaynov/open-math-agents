@@ -13,9 +13,16 @@ private def smallPrimes : List ℕ :=
 
 private def exceptions : List ℕ := [2,3,4,9,16,25,81,225]
 
-private def rowOK (n : ℕ) : Bool :=
+private def factorialRow (n : ℕ) : Bool :=
   let m := n * (n-1)
   exceptions.contains n || smallPrimes.any (fun p => decide (p ∣ m ∧ ¬ p.factorial ∣ m))
+
+private def boundsRow (n : ℕ) : Bool :=
+  decide (n ≤ 9591468737351909376) &&
+    (decide (n ≤ 10000000 ∨ n = 11859211) ||
+      smallPrimes.any (fun p => decide (23 ≤ p ∧ p ∣ n*(n-1))))
+
+private def rowOK (n : ℕ) : Bool := factorialRow n && boundsRow n
 
 private theorem listed_primes : ∀ p ∈ smallPrimes, Nat.Prime p := by decide
 
@@ -2124,11 +2131,11 @@ private theorem wholeAudit : upperNeighbors.all rowOK = true := by
 theorem factorial_divisibility_exceptions {n : ℕ} (hn : n ∈ upperNeighbors)
     (h : ∀ p : ℕ, p.Prime → p ∣ n*(n-1) → p.factorial ∣ n*(n-1)) :
     n ∈ ([2,3,4,9,16,25,81,225] : List ℕ) := by
-  have hr := List.all_eq_true.mp wholeAudit n hn
+  have hr := (Bool.and_eq_true_iff.mp (List.all_eq_true.mp wholeAudit n hn)).1
   by_contra hx
   have hExc : n ∉ exceptions := hx
   have hfind : smallPrimes.any (fun p => decide (p ∣ n*(n-1) ∧ ¬ p.factorial ∣ n*(n-1))) = true := by
-    simpa [rowOK, hExc] using hr
+    simpa [factorialRow, hExc] using hr
   obtain ⟨p, hmem, hp⟩ := List.any_eq_true.mp hfind
   have hp' := of_decide_eq_true hp
   exact hp'.2 (h p (listed_primes p hmem) hp'.1)
@@ -2145,8 +2152,41 @@ theorem large_factorial_dvd_of_classification {n : ℕ} (hn : 10000000 < n)
     (101 : ℕ).factorial ∣ n*(n-1) := by
   by_cases hs : ∀ p : ℕ, p.Prime → p ∣ n*(n-1) → p < 101
   · exact (upper_neighbor_excluded hn (hclassified hs) hdivs).elim
-  · push_neg at hs
+  · push Not at hs
     obtain ⟨p, hp, hd, hlarge⟩ := hs
     exact (Nat.factorial_dvd_factorial hlarge).trans (hdivs p hp hd)
 
+theorem table_bounds {n : ℕ} (hn : n ∈ upperNeighbors) (hlarge : 10000000 < n) :
+    ((∀ p : ℕ, p.Prime → p ∣ n*(n-1) → p < 23) → n = 11859211) ∧
+    n ≤ 9591468737351909376 := by
+  have hb := (Bool.and_eq_true_iff.mp (List.all_eq_true.mp wholeAudit n hn)).2
+  obtain ⟨hhi, hlo⟩ := Bool.and_eq_true_iff.mp hb
+  refine ⟨?_, of_decide_eq_true hhi⟩
+  intro hs
+  rcases Bool.or_eq_true_iff.mp hlo with hn | hp
+  · have := of_decide_eq_true hn
+    omega
+  · obtain ⟨p, hmem, ok⟩ := List.any_eq_true.mp hp
+    obtain ⟨hge, hd⟩ := of_decide_eq_true ok
+    have := hs p (listed_primes p hmem) hd
+    omega
+
+theorem smooth_bounds_of_table_completeness
+    (hclassified : ∀ n : ℕ, 10000000 < n →
+      (∀ p : ℕ, p.Prime → p ∣ n*(n-1) → p < 101) → n ∈ upperNeighbors) :
+    ∀ n : ℕ, 10000000 < n →
+      ((∀ p : ℕ, p.Prime → p ∣ n*(n-1) → p < 23) → n = 11859211) ∧
+      ((∀ p : ℕ, p.Prime → p ∣ n*(n-1) → p < 101) → n ≤ 9591468737351909376) := by
+  intro n hn
+  constructor
+  · intro hs
+    have h97 : ∀ p : ℕ, p.Prime → p ∣ n*(n-1) → p < 101 := by
+      intro p hp hd
+      have := hs p hp hd
+      omega
+    exact (table_bounds (hclassified n hn h97) hn).1 hs
+  · intro h97
+    exact (table_bounds (hclassified n hn h97) hn).2
+
 end Erdos373SmoothCensus
+#print axioms Erdos373SmoothCensus.smooth_bounds_of_table_completeness

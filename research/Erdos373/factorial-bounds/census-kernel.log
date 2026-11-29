@@ -1,8 +1,1 @@
-<stdin>:2148:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
-If you'd rather continue using `push_neg` in your project, you can implement it as follows:
-```
-open Lean.Parser.Tactic in
-macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
-  `(tactic| push $cfg:optConfig Not $[$loc]?)
-```
-'Erdos373SmoothCensus.large_factorial_dvd_of_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos373SmoothCensus.smooth_bounds_of_table_completeness' depends on axioms: [propext, Classical.choice, Quot.sound]
