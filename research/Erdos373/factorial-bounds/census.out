@@ -1,0 +1,5 @@
+smooth n 13374 max 9591468737351909376
+p! divisible [2, 3, 4, 9, 16, 25, 81, 225]
+above 1e7 with 8192 divisibility 106
+above 1e7 with both []
+factorial products with indices 2 through n-2 [(9, (3, 3, 2)), (16, (5, 2))]

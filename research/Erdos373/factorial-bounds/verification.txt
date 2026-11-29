@@ -1,0 +1,6 @@
+Block width: 9
+Interval: [9, 10^120]
+Prefix modulus: 89908786998846399372078514186929237617090971593255273644707788330104412575236163773291039181227268505600000000000000000000000
+Sizes of the two CRT lists: 531441 531441
+Survivors after each prefix from 12 to 26 primes: [3140920, 16866, 97, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+Endpoints satisfying every necessary condition: []
