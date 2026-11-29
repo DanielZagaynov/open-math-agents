@@ -1,0 +1,6 @@
+smooth=1889674 triple_starts=787 blocks=5938 same_support_ordered_pairs=285 counterexamples=0
+d<=98 triple_starts=787 equal_support_pairs=180 shared_prime_above_97=0 counterexamples=0
+d=99 candidate_starts=13374 equal_support_pairs=0 shared_prime_above_97=0 counterexamples=0
+d=100 candidate_starts=28810 equal_support_pairs=0 shared_prime_above_97=0 counterexamples=0
+Neighbor pairs above 1: 29595; prime gaps: 23464; greatest width: 308; counterexamples: 0
+'Erdos931Research.smooth_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]

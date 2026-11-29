@@ -1,0 +1,3 @@
+Lehmer reference set: 23 pairs, largest start 4374
+G<=200: configurations, tasks, Pell coefficients, maximum D, positive starts, equal-support hits = (67, 42, 7990, 1373640848580, 3846, 0)
+G<=308: configurations, tasks, Pell coefficients, maximum D, positive starts, equal-support hits = (409, 209, 180975, 44079196941780, 73501, 0)
