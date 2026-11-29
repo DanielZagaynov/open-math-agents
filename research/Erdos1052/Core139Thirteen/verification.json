@@ -1,0 +1,33 @@
+{
+  "sha256": "f2957cbd11d8986ebfdf753d049d29cb678bb5b9cffbd9588fced4a9013a92ba",
+  "bytes": 146570,
+  "lean": "4.33.1",
+  "exit_code": 0,
+  "public_theorems": [
+    "Core139.forces_thirteen",
+    "Erdos1052Core139.support_thirteen"
+  ],
+  "axiom_audit": [
+    "'Core139.forces_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Erdos1052Core139.support_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "lint_scope": "Upstream tools/lint.py on a local fixture with the same full statement",
+  "lint": {
+    "file": "proofs/Example.R1.H1.lean",
+    "type": "step",
+    "problem": "Example.R1.H1",
+    "ok": true,
+    "kind": "step",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAReductions.R_Example_R1",
+    "errors": [],
+    "target": "OMA.R_Example_R1.H1",
+    "needsReduction": "Example.R1"
+  },
+  "tree_node_counts": [
+    99,
+    117,
+    51
+  ]
+}
