@@ -1,0 +1,15 @@
+OMAStatements/S_oeis_a077371.lean: OK
+OMAStatements/S_oeis_a077373.lean: OK
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+No files to download
+Already decompressed 8943 file(s)
+Build completed successfully (3967 jobs).
+'FibonacciDigitDeletion.finite_fibonacci_interiors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibonacciDigitDeletion.finite_fibonacci_interiors_and_exteriors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OMAStatements/S_oeis_a077371.lean:30:8: warning: declaration uses `sorry`
+OMAStatements/S_oeis_a077373.lean:35:8: warning: declaration uses `sorry`
+'exact_A077371' depends on axioms: [propext, Classical.choice, Quot.sound]
+'exact_A077373' depends on axioms: [propext, Classical.choice, Quot.sound]

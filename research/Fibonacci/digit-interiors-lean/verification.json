@@ -1,0 +1,26 @@
+{
+  "external_repository": "https://github.com/rwst/Subspace-Theorems",
+  "external_commit": "2fc7bea12d398fbc8ea758ecb8516efe8e3ef33d",
+  "external_theorem": "NumberField.exists_finite_forall_exists_mul_mem",
+  "mathlib_commit": "5e0c4e5239cb0a2d86d68a884bf52cfd963fce22",
+  "build_tail": "\u2714 [3967/3967] Built DiophantineApproximation.UnitEquationSeveral (2.4s)\nBuild completed successfully (3967 jobs).\n",
+  "catalogue_check": {
+    "oma_commit": "f473a3e3e106ac96bbff437ad395ee11206462fe",
+    "statement_sha256": {
+      "077371": "0c19b776c74f0fe99b571fc37c84c13ca2fbfe3aa0adb21655ec4279d0b2960b",
+      "077373": "a9677de1b8a91e48039e8f7cf8bdcff75e3d3d4121b9463763a40d8682eeb542"
+    },
+    "lean": "v4.35.0-rc3",
+    "axioms_output": "'exact_A077371' depends on axioms: [propext, Classical.choice, Quot.sound]\n'exact_A077373' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "sha256": {
+    "README.md": "182100ecec2e950333c040f7094504ac8d71c7884344fb3173373ec2f4646c55",
+    "FibCore.lean": "ca4e8598923be5059f754cf2a02fcfd5cb8b5797869113abd5928412a102e025",
+    "FibUnitApplication.lean": "10d7aa8719e9fdb956c627d79e3f1c1fa8ae6ce04e73477670cd55ade6ea8222",
+    "FibonacciDigitDeletion.lean": "94a933cdc36b9a5fcea57322bf574e4417b08d75cbba4dc7144f664760a7c821",
+    "CatalogueCheck.lean": "29559a21ec4cffbc7f10144b17d2831e38352b28cf255306eb0ea39948253945",
+    "FibonacciDigitDeletion.log": "82256ac3b8bc2f8534b5c4921c50e15eca70eb39fc5579075b97b273af5d94e9",
+    "replay.sh": "fb8e3c9cd7168f28de486259b5d38e5ed981cb4e0f4093397254e21528dc9acd",
+    "replay.log": "a9f64c3d3ee4551b2279ecae60e7cd6ed6e77a43c9fedcaf4f69c740e82dcd94"
+  }
+}
