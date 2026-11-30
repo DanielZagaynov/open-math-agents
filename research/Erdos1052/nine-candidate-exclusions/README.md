@@ -6,7 +6,11 @@ For the nine-prime child of the reduction contributed by KevinBigham and The HOM
 
 Earlier work restricted this list to seven in a subcase where a repeated prime supplies $7933$. A parallel reduction distinguishes that source from a simple supplier and retains all nine exceptional primes in its simple-supplier statement. The argument below also covers the simple-supplier case. [Repeated-supplier subcase](https://github.com/lefttosolve2/open-math-agents/pull/101894) · [Parallel nine-candidate reduction](https://github.com/lefttosolve2/open-math-agents/pull/81044) · [Supplier split](https://github.com/lefttosolve2/open-math-agents/pull/110002)
 
-Run `python verify.py` with Python 3.9 or later to replay the finite calculations using integer arithmetic and exact fractions. This replay also compares the generated prime lists with the inputs in `NumericalBounds.lean`. In the project’s pinned Lean 4.33.1 environment, `lake env lean NumericalBounds.lean` verifies the two numerical inequalities for each list. The ordinary-prime enumeration is checked by the Python verifier, and the proof of its coverage and reciprocal tail follows below.
+Run `python verify.py` with Python 3.9 or later to regenerate both prime lists and replay the numerical bounds using exact fractions. Run `python check_lean.py /path/to/formal-conjectures` with the project’s pinned Lean 4.33.1 checkout to replay the independent kernel certificates.
+
+- `FiniteClosure.lean` proves directly from the factorization of $q+1$ that each eligible prime $q\le10^{12}$ with the prescribed ordinary factors belongs to its candidate list. It checks integer divisor witnesses for rejected candidates.
+- `NumericalBounds.lean` verifies both the inductive tail inequality and the final strict abundancy inequality for each list.
+- `PrimePrefix.lean` and `QuarterBounds.lean` prove the supporting subset, geometric-series, dyadic, fourth-root, and induction inequalities. The argument below connects the prime factors of an actual unitary perfect number to those inequalities. A single Lean theorem making that connection remains open.
 
 ## Ordinary prime divisors
 
