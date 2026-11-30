@@ -18,13 +18,15 @@ def lake(*args):
 
 lean = Path(lake("lean", "--print-prefix")) / "bin" / "lean"
 project_path = lake("printenv", "LEAN_PATH")
-sources = [(name, here.parent / (name + ".lean")) for name in ("NumericalBounds", "FiniteClosure")]
+sources = [(name, here.parent / (name + ".lean")) for name in ("NumericalBounds", "FiniteClosure", "PrimePrefix")]
 sources.extend((name, here / (name + ".lean")) for name in (
     "Candidate22531Data", "Numerics22531", "FiniteAbundance", "Sieve", "FermatCutoff"))
 parent = "reductions/Erdos1052.erdos_1052.R1.lean"
 repo = next(root for root in here.parents if (root / parent).is_file())
 sources.extend([("OMAReductions/R_Erdos1052_erdos_1052_R1", repo / parent),
-                ("SeedCutoff", here / "SeedCutoff.lean")])
+                ("SeedCutoff", here / "SeedCutoff.lean"),
+                ("OutsideFactors", here / "OutsideFactors.lean"),
+                ("FinalIdentity", here / "FinalIdentity.lean")])
 with tempfile.TemporaryDirectory(prefix="erdos1052-22531-") as scratch:
     root = Path(scratch)
     env = dict(os.environ, LEAN_PATH=str(root) + os.pathsep + project_path)
