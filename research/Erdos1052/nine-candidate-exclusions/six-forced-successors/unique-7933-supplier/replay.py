@@ -31,6 +31,7 @@ def main():
     project=args.project.resolve()
     manifest=json.loads((HERE/"source-hashes.json").read_text(encoding="utf8"))
     require(HERE/"Supplier7933.lean",manifest["theorem_sha256"])
+    require(HERE/"LastSupplier15391.lean",manifest["last_supplier_sha256"])
     require(PRIOR/"source-hashes.json",manifest["prior_manifest_sha256"])
     old=json.loads((PRIOR/"source-hashes.json").read_text(encoding="utf8"))
     if (project/"lean-toolchain").read_text().strip()!=old["lean_toolchain"]:
@@ -86,6 +87,8 @@ def main():
                 wave(*(f"Analytic{w}" for w in BASES))
         copyfile(HERE/"Supplier7933.lean",dest/"Supplier7933.lean")
         check("Supplier7933")
+        copyfile(HERE/"LastSupplier15391.lean",dest/"LastSupplier15391.lean")
+        check("LastSupplier15391")
 
 
 if __name__=="__main__":

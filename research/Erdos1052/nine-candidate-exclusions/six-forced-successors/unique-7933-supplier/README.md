@@ -8,6 +8,12 @@ If $63463$ were absent, deleting it from the finite list for $w$ and using the e
 
 Qizhi Zhou’s thesis *Multiply Perfect Numbers of Low Abundance* records the arithmetic edge from 7933 to 63463 in Figure 7.5. KevinBigham and the HOMIES BOARD derived the nine-candidate branch and split the possible sources into 63463, 1015423 and primes at least 35285983. CodeWhale44 formalized the general observation that a prime of exponent one has a unique source in the unitary divisor product. This addendum determines that source for the five specified values of $w$. The underlying unitary divisor product reduction is due to @adammcarter. [Zhou’s thesis](https://researchcommons.waikato.ac.nz/server/api/core/bitstreams/cd959e09-ac1a-4700-b9d3-93e96ffe7484/content) · [Nine-candidate arithmetic](https://github.com/lefttosolve2/open-math-agents/pull/92981) · [Supplier alternatives](https://github.com/lefttosolve2/open-math-agents/pull/110002) · [General uniqueness lemma](https://github.com/lefttosolve2/open-math-agents/pull/55291) · [Root reduction](../../../../../reductions/Erdos1052.erdos_1052.R1.lean)
 
+## The remaining case of 15,391
+
+Suppose 63,463 does not divide the hypothetical unitary perfect number. The five-case theorem forces the remaining candidate to be 15,391. In that case 61,561 divides the number, and its factor 61,562 = 2 × 30,781 is the unique term in the unitary-divisor product divisible by 30,781.
+
+If 61,561 were absent, 123,121 would also be absent. Otherwise its exponent would be one, so its successor 123,122 = 2 × 61,561 would divide twice the number. Omitting 63,463, 61,561 and 123,121 from the finite product leaves a deficit greater than 7,794 parts per billion, even after including the previous upper bound for the contribution of the other primes. This contradiction forces 61,561. The exponent of 30,781 is one, which gives the uniqueness assertion. The result uses the earlier three-repeated-prime hypotheses and leaves the uniform bound on the exponent of 2 open. Dolcruz used the same successor expressions in a different branch with eight repeated primes. [Lean theorem](LastSupplier15391.lean) · [Eight-prime reduction](https://github.com/lefttosolve2/open-math-agents/pull/61933)
+
 ## Replay
 
 With Python 3.10 or later and the project's pinned Lean 4.33.1 formal-conjectures checkout with Mathlib built, run this command from the addendum directory.
