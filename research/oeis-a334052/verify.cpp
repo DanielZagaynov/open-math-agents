@@ -23,5 +23,12 @@ int main() {
     while(first>0 && a[first]==a[first+period]) --first;
     ++first;
     if(bound!=12188 || first!=868 || split-first+1<bound+1) return 2;
+    static_assert(period == 2 * 2 * 3 * 3 * 3 * 1321);
+    for (int divisor = 2; divisor * divisor <= 1321; ++divisor) {
+        if (1321 % divisor == 0) return 3;
+    }
+    if (a[868] != 6 || a[868 + period/2] != 295 ||
+        a[868 + period/3] != 12 || a[868 + period/1321] != 11) return 4;
+    if (a[867] != 19 || a[867 + period] != 40) return 5;
     std::printf("first matching index %d; split %d; period %d; maximum offset %d; last index %d\n",first,split,period,bound,stop);
 }
