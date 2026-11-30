@@ -1,0 +1,44 @@
+{
+  "template_commit": "5cac50e90023dcbe317b876e87baa0c2e3009553",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "templates": {
+    "research/Erdos1052/nine-candidate-exclusions/w22531/Sieve.lean": "6e37f22bdfdade0ae7aa4daa9608e8f5de522f5fd0f5594059aad829372d0381",
+    "research/Erdos1052/nine-candidate-exclusions/w22531/FermatCutoff.lean": "56018e1a657a5138d04f344dce9e1c822fd3839d9dd39aac5be672c71355c3d9",
+    "research/Erdos1052/nine-candidate-exclusions/w22531/SeedCutoff.lean": "a3ec58c007cc2b64eddc91472fc1c1f481698552026549dfc33f7f5f19fb278b",
+    "research/Erdos1052/nine-candidate-exclusions/NumericalBounds.lean": "bb56df90b0991b816670ddc29376a88cff59aad5638550be4306003c01df9433",
+    "research/Erdos1052/nine-candidate-exclusions/FiniteClosure.lean": "524bb081c8c5489ec280f3f17490948cb3650fd9304190bcbfc38326b6a59270",
+    "research/Erdos1052/nine-candidate-exclusions/PrimePrefix.lean": "173f656b92bed504f6b51f70b993f0ba69794e679527c8e2a88f064e2e843f75",
+    "reductions/Erdos1052.erdos_1052.R1.lean": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0",
+    "research/Erdos1052/nine-candidate-exclusions/w22531/OutsideFactors.lean": "c668cf0feae6111803b0ca78ba4a25917d9067f620333b34b39eade0427fa03d",
+    "research/Erdos1052/nine-candidate-exclusions/w22531/RankinSmooth.lean": "095ba15785e5e91a9e070a1458d38e676a95bf3661f2559ddfebf8c67e4959bf",
+    "research/Erdos1052/nine-candidate-exclusions/w22531/ExceptionalSlice.lean": "87b9691da9311063401e9d64c43f4686649f595bbf018ea808babd1b5b3cfa4d",
+    "research/Erdos1052/nine-candidate-exclusions/w22531/Prefix22531.lean": "3183c54b7c0e7aae833d76b4d74191153fa01406e6f13afe917027f0e82b7b79",
+    "research/Erdos1052/nine-candidate-exclusions/w22531/BranchInputs22531.lean": "93d5b78500092a96bdfdcebfdf6d9f6ea3113efbb6f20cf33c2efe618f1cffdd",
+    "research/Erdos1052/nine-candidate-exclusions/w22531/SmoothCutoff22531.lean": "6d23992b20cb0bf8ad7d1ab3c9983f08e1f96028cf77133e71f4540294659629",
+    "research/Erdos1052/nine-candidate-exclusions/w22531/Predecessors.lean": "cf8aedfabbd05d052cae3546c89796fed32dc03b719e6798dc6fb898fdf8a6f3",
+    "research/Erdos1052/nine-candidate-exclusions/w22531/BranchTail22531.lean": "825209716ab05f57f8d237a195ae7d39b855cba36f2d8b0f70c96f919f3e615a",
+    "research/Erdos1052/nine-candidate-exclusions/w22531/ActualTail22531.lean": "084af0e7cb83815a064581b753704f5f6c13d36af99c25f45fe4f7b03f954d23"
+  },
+  "inputs": {
+    "ForcingNumerics.lean": "c0de9b4a42a6902540d611a51f90bd64ddf5b55f36c7c2a01cfd3cf35a99fa8b",
+    "ForcedProduct.lean": "f8863a7a130109f6480001d172f4528fab1c51c1181f123c3232cca06c0113fb",
+    "ForcedSuccessors.lean": "2f3f3305f0cda55f968e580a4ce8b9e5221f9825cf8175224a6c682cd403b9c6",
+    "FastCheck.lean": "57e4ccc2ff797a82af94f267101625f2ee8aa27624da6e0893dbb9ef503556f5",
+    "witnesses.py": "3839522547f01b194bd7905c0c966fadef3b76ae841c0dcab8cdedf84c94b0aa",
+    "closure_source.py": "e3a47f697c12239b4816a017f655b8fd7815098633ed92f48c43903b5de15723"
+  },
+  "generated": {
+    "Analytic15391.lean": "8500e5853055a03cd44a7602f3c922cfed5fa725ebbd1fca55f50ab1b26595bd",
+    "Analytic15619.lean": "af46873c2446139d9ad5618231f7f363aaf40e79204ce7b8d5844ba3633c170a",
+    "Analytic16651.lean": "7dc85caaaef86f0391ad7beb80eeb22c82daad053ad1d8f00dedf54788735d5d",
+    "Analytic17029.lean": "6c660fe23ed698e63d301196078c9945bb6d4bea58a3f2f0c9cbe02835884800",
+    "Analytic17839.lean": "555b467a55d0849548734ae63aac702feadd2a7ac76f5e119b9df44a485cd348",
+    "Analytic18121.lean": "170a775d2e958abe258aeedf3e4dc24a2d861e0c613be11ad212881ef6ad67df",
+    "Closure15391.lean": "ea7a6113557f30f8c4afac8a1df478467f3620a4e0e0eef133e551022fe4df59",
+    "Closure15619.lean": "828adb62b215fe0140058a2990c4ed491f16277a17b9eeeb39963f9c7dc39fed",
+    "Closure16651.lean": "83ab003f83b05e70fd70fc858b7747989c57551e934998c533edcfd03722dfde",
+    "Closure17029.lean": "2aa625a0db07ca1e77ca19847c56ee25930b886b1101bd64ff4a6feaba30de97",
+    "Closure17839.lean": "10139f1888fd747cb09f61d1a560ed092ed191ff9065d94521c6881890a41430",
+    "Closure18121.lean": "d1d0ae3a8710207f39ab7a9c39facc6e080158116c7136dd9b7ea4034f5d6ce5"
+  }
+}
