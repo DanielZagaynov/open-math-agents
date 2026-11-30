@@ -1,0 +1,49 @@
+"""Compile the four registered ancestors, then check the square-supplier exclusions."""
+import argparse
+import hashlib
+import os
+from pathlib import Path
+from shutil import copyfile
+import subprocess
+from tempfile import TemporaryDirectory
+
+HERE = Path(__file__).resolve().parent
+ANCESTORS = {
+    "Erdos1052.erdos_1052.R3": "8eb9079f2b6671199479a654ee50c623febb493a",
+    "Erdos1052.erdos_1052.R3.H2.R3": "0418011bb0a6c42bd0f75b396634010a105c86ea",
+    "Erdos1052.erdos_1052.R3.H2.R3.H3.R3": "12cf22858ae5619ee1c2e22aa6e02698ddcffa65",
+    "Erdos1052.erdos_1052.R3.H2.R3.H3.R3.H4.R2": "865e710137f399f805085d35b08bc45461a25975",
+}
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("repository", type=Path, help="Left to Solve checkout with the pinned reductions")
+    parser.add_argument("project", type=Path, help="Matching formal-conjectures checkout with Mathlib built")
+    a = parser.parse_args()
+    project = a.project.resolve()
+    version = (project/"lean-toolchain").read_text().strip()
+    if not version.endswith(":v4.33.1"):
+        raise ValueError("Expected Lean 4.33.1, found "+version)
+    def lake(*args):
+        return subprocess.check_output(["lake","env",*args],cwd=project,text=True).strip()
+    lean = Path(lake("lean","--print-prefix"))/"bin/lean"
+    with TemporaryDirectory(prefix="fixed-core-") as scratch:
+        dest = Path(scratch)
+        env = os.environ | {"LEAN_PATH":str(dest)+os.pathsep+lake("printenv","LEAN_PATH")}
+        (dest/"OMAReductions").mkdir()
+        def check(source):
+            subprocess.run([lean,"-j","2","--root="+str(dest),"-o",source.with_suffix(".olean"),source],
+                           cwd=project,env=env,check=True)
+        for target,digest in ANCESTORS.items():
+            raw = (a.repository/"reductions"/(target+".lean")).read_bytes()
+            if hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()!=digest:
+                raise ValueError("Different official reduction "+target)
+            file = dest/"OMAReductions"/("R_"+target.replace(".","_")+".lean")
+            file.write_bytes(raw)
+            check(file)
+        proof = dest/"FixedCore.lean"
+        copyfile(HERE/"FixedCore.lean",proof)
+        check(proof)
+
+if __name__ == "__main__":
+    main()
