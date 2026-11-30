@@ -1,0 +1,3 @@
+Checked 9 offsets at exponent 275
+Checked 2430 offsets at exponent 325
+Exact lists verified by integer digit extraction.

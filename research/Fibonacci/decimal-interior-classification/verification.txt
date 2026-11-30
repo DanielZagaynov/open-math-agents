@@ -1,0 +1,7 @@
+Exponents excluded: r >= 275; n >= 325
+p = 210498230315794756792066093874354823418085123
+q = 1007228131118228541928800004605047203291217506
+first reduction: 9 shifts, minimum epsilon > 98772982 / 10^9
+second reduction: 2430 shifts, minimum epsilon > 452151 / 10^9
+Interior Fibonacci: [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 233, 610, 987]
+Interior and exterior Fibonacci: [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]
