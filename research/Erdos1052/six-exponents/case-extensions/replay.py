@@ -15,7 +15,7 @@ files = Path(__file__).resolve().parent
 parent = args.oma.resolve() / "reductions/Erdos1052.erdos_1052.R1.lean"
 order = [
     "PriorBounds", "CaseLifts", "WitnessLifts", "LastCase", "Constants",
-    "PockPrimes", "PockOrders", "Obstruction", "CompleteBounds", "FullExponents",
+    "PockPrimes", "PockOrders", "Obstruction", "CompleteBounds", "FullExponents", "FurtherExponents",
 ]
 
 with TemporaryDirectory(prefix="erdos1052-exponents-") as tmp:

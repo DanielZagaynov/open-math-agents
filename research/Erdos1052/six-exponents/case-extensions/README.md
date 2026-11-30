@@ -13,6 +13,12 @@ Suppose a unitary-perfect number $n$ satisfies the hypotheses of the six-prime s
 
 KevinBigham and The HOMIES BOARD established the earlier divisors. `PriorBounds.lean` carries their numerical certificates and verifies that their argument applies to the H2 witnesses. Daniel Zagaynov, with OpenAI Codex, proved the increases in the third column. The theorems `all_six` and `common_512` give the individual divisors and their common consequence. [Earlier proof and contributor credits](https://github.com/lefttosolve2/open-math-agents/pull/110002) · [Final Lean theorems](FullExponents.lean)
 
+## Two sharper divisibility bounds
+
+For the same witnesses, **131072 divides the exponent of 17029** and **4194304 divides the exponent of 18121**. The theorem `Erdos1052FurtherLifts.two_exponents` derives both directly from the complete nine-candidate hypotheses restricted to the six-prime branch. Daniel Zagaynov with OpenAI Codex extended the two 16384 divisors established above. [Lean proof](FurtherExponents.lean)
+
+At the first new level, `17006593` divides `17029^16384 + 1` and its successor is divisible by `11`. For `18121`, the corresponding factor is `3735553`, whose successor is divisible by `113`. Both suppliers would occur with exponent one. The branch excludes `11` and `113`, ruling out an odd multiple of 16384 in each case. Further levels use the same successor argument or two coprime factors that are both 2 modulo 3. Repeated modular squaring certifies the factors and the coprimality of their complements at every level.
+
 ## Why the exponents must be larger
 
 Write $v$ for the exponent of $w$. If $v$ is an odd multiple of $d$, then $w^d+1$ divides $w^v+1$. Unitary perfection forces every odd prime factor of the latter into $n$. Apart from 5, at most one odd prime factor of $n$ can be 2 modulo 3 in this branch. Two coprime odd factors of $w^d+1$ that are each 2 modulo 3 and coprime to 5 contradict that constraint. A second obstruction uses a prime forced to occur with exponent one. Every odd prime dividing its successor must then also divide $n$.
