@@ -54,6 +54,31 @@
       "reports": [
         "Erdos1052LargeDonor.source_menu"
       ]
+    },
+    "LargeDonorFiniteGap": {
+      "sha256": "ed0ad695c4ffd183a0c71705b6a8f1b2f0eed543f5f8325299e1e5647bf80b26",
+      "reports": [
+        "Erdos1052LargeDonor.Fourth.impossible"
+      ]
+    },
+    "LargeDonorBounds": {
+      "sha256": "ca6cb9e56776a445ec8a192cb154a935be00ef4486b18b04150be07b84226aa9",
+      "reports": [
+        "Erdos1052LargeDonor.Fourth.product_interval"
+      ]
+    },
+    "LargeDonorFourthCore": {
+      "sha256": "15efad46f503464fd64c6814c0fc05843d3e4b0fc59eee35cd47ee8aade8fdfa",
+      "reports": [
+        "Erdos1052LargeDonor.Fourth.exclude_of_interval"
+      ]
+    },
+    "LargeDonorFourth": {
+      "sha256": "ef804e01f821cc4c939af87f64154bd0556bfe6e8129a0ef5d4bd3080114ac8f",
+      "reports": [
+        "Erdos1052LargeDonor.Fourth.fourth_donor_excluded"
+      ]
     }
-  }
+  },
+  "fourth_case_parent": "eec2a515f72edd9ced8409aba39b0791baae4a74"
 }

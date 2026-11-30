@@ -12,7 +12,7 @@ If $p<10^{12}$, the proof restricts $p$ to the following values. A row gives nec
 | 15,619 | 16,112,367,217 · 28,983,805,951 · 463,740,895,231 |
 | 16,651 | 16,112,367,217 · 28,983,805,951 · 463,740,895,231 |
 | 17,029 | 2,161,422,853 · 16,112,367,217 · 28,983,805,951 · 463,740,895,231 · 553,324,250,623 |
-| 17,839 | 16,112,367,217 · 28,983,805,951 · 36,226,203,511 · 72,454,945,543 · 144,909,383,383 · 463,740,895,231 |
+| 17,839 | 16,112,367,217 · 28,983,805,951 · 36,226,203,511 · 72,454,945,543 · 463,740,895,231 |
 | 18,121 | 16,112,367,217 · 28,983,805,951 · 294,401,303,071 · 294,403,206,961 · 463,740,895,231 |
 
 ## Proof
@@ -22,6 +22,8 @@ The unitary divisor product is $2n$. When $63{,}463\mid n$, some term $1+p^{v_p(
 To locate $p$, take any prime source outside the earlier finite list. The successor decomposition and the threshold on its factors imply that either $p+1\ge10^{12}$, the exceptional prime $z$ divides $p+1$, or a smaller outside prime divides $p+1$. Descent gives a lower bound of $9{,}999{,}999$ for each outside prime. In the latter two cases $p+1$ contains both 63,463 and a distinct odd prime of at least that size, as well as 2. This puts $p$ above the cutoff. In the first case the divisibility by 63,463 excludes the boundary $p+1=10^{12}$. Evaluating divisibility on the finite lists therefore covers all sources below one trillion. [Descent](LargeDonorMinimum.lean) · [Successor argument](LargeDonorCore.lean) · [Six finite lists](LargeDonorCases.lean)
 
 The forced divisor $4w-3$ already supplies the simple prime $2w-1$ in the three cases concerned. A second ordinary source would force $(2w-1)^2\mid 2n$. This removes $15{,}859{,}149{,}847$ for $w=15{,}619$, $16{,}907{,}050{,}903$ for $w=16{,}651$, and $4{,}322{,}718{,}781$ for $w=17{,}029$. [Three exclusions](LargeDonorConflicts.lean) · [Forced divisors](../../ForcedSuccessors.lean)
+
+For $w=17{,}839$, the prime $144{,}909{,}383{,}383$ cannot divide $n$. Its successor would force $285{,}421\mid n$. Five pairs of ordinary prime divisors would each supply the same simple prime twice, so each pair has at most one member in the support. The finite product over the support then falls outside the interval required by the unitary divisor identity and the bound on the remaining factors. This removes one more entry from the $17{,}839$ row of the original source theorem. [Fourth exclusion and its hypotheses](LargeDonorFourth.lean) · [Five supplier conflicts](LargeDonorFourthCore.lean) · [Finite product certificate](LargeDonorFiniteGap.lean) · [Product interval](LargeDonorBounds.lean)
 
 ## Earlier work
 
@@ -37,4 +39,4 @@ From this directory in the research-branch checkout, run the following command w
 python3 replay.py /path/to/formal-conjectures --jobs 3
 ```
 
-The script checks source digests, regenerates twelve modules for the six finite lists and their successor bounds, and compiles the proof in a fresh temporary directory. It checks all twelve axiom reports in the seven new modules, including the final theorem. Each report contains only `propext`, `Classical.choice`, and `Quot.sound`. [Replay](replay.py) · [Source manifest](source-hashes.json)
+The script checks source digests, regenerates twelve modules for the six finite lists and their successor bounds, and compiles the proof in a fresh temporary directory. It checks all sixteen axiom reports in the eleven proof modules, including both the source theorem and the fourth exclusion. Each report contains only `propext`, `Classical.choice`, and `Quot.sound`. [Replay](replay.py) · [Source manifest](source-hashes.json)
