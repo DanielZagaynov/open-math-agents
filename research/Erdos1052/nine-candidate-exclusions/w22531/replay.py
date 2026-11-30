@@ -27,6 +27,18 @@ sources.extend([("OMAReductions/R_Erdos1052_erdos_1052_R1", repo / parent),
                 ("SeedCutoff", here / "SeedCutoff.lean"),
                 ("OutsideFactors", here / "OutsideFactors.lean"),
                 ("FinalIdentity", here / "FinalIdentity.lean")])
+sources.extend((name, here / (name + ".lean")) for name in (
+    'RankinSmooth',
+    'ExceptionalSlice',
+    'Prefix22531',
+    'BranchInputs22531',
+    'SmoothCutoff22531',
+    'Predecessors',
+    'BranchTail22531',
+    'ActualTail22531',
+    'NineCandidate22531',
+    'Exclusion22531',
+))
 with tempfile.TemporaryDirectory(prefix="erdos1052-22531-") as scratch:
     root = Path(scratch)
     env = dict(os.environ, LEAN_PATH=str(root) + os.pathsep + project_path)
