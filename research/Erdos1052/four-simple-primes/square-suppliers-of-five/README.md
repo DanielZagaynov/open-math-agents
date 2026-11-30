@@ -1,14 +1,30 @@
-# Two excluded square suppliers of five
+# Possible square suppliers of five in Erdős 1052
 
 Daniel Zagaynov, with OpenAI Codex.
 
-Suppose a unitary perfect number has 3, 5, 7 and 13 at exponent one, and its exponent of 2 is at least 24. Suppose also that the product of `1 + 1/q` over all other odd primes occurring at exponent one is at most `1 + 1/2,000,000`. If a prime `r ≥ 97` occurs at exponent two and 5 divides `1 + r²`, then **29, 31 and 41 all occur at exponent exactly two**. It follows that neither 13 nor 29 can divide `1 + r²`. In particular, both **317 and 463 are excluded** as suppliers in this case. [Lean proof](FixedCore.lean)
+Let `n` be a unitary perfect number in which 3, 5, 7 and 13 each have exponent one and 2 has exponent at least 24. Suppose the product of `1 + 1/q` over the other odd primes occurring at exponent one is at most `1 + 1/2,000,000`. Then some prime `r` occurs at exponent two, supplies 5 through `1 + r²`, and belongs to the following list of **14** primes. [Lean theorem and exact hypotheses](Suppliers14.lean)
 
-If any one of the three forced squares were missing, Fiorenzo Parascandolo’s weak product estimate would apply. Its denominator contains `1 + 1/8192`. Even after multiplying by the maximal contributions from the power of two, the extra simple primes and the square supplier, the normalized unitary-divisor sum would be less than two. Once 31² and 41² are present, the identities `31² + 1 = 2 · 13 · 37` and `41² + 1 = 2 · 29²` account for all copies of 13 and 29 in the product. Each of 317² + 1 and 463² + 1 is divisible by 13. The branch with a larger contribution from the other simple primes remains open. The formal proof adapts the product decomposition and sharp estimate from the registered parent. [Fiorenzo Parascandolo’s reduction](https://github.com/lefttosolve2/open-math-agents/pull/91026)
+```text
+17 23 37 53 67 97 103 113 127 137 163 167 173 197
+```
+
+The upper bound on the supplier is 222. Square factors in the tail of the Euler product can occupy only four residue classes modulo 30. A separate comparison at 17 and 37 accounts for prime powers whose successors have already supplied all the available copies of these primes. Combining these bounds eliminates eleven further entries from the intermediate list of 25. [Residue-class bound](SieveTail.lean) · [Euler product estimate](RefinedEnvelope.lean) · [Proof of the cutoff](SaturationRefined.lean) · [Intermediate list of 25](LowGain.lean)
+
+The official reduction supplied an initial list of 38. Three disjoint groups of prime powers each force a loss in the Euler product. Their combined effect bounds the supplier by 393 and excludes seven entries. Six further bases at or below 393 fail the valuation tests below. [Proof of the cutoff](Triple.lean) · [Initial reduction #150900](https://github.com/lefttosolve2/open-math-agents/pull/150900) · [Fiorenzo Parascandolo's Euler-product estimate](https://github.com/lefttosolve2/open-math-agents/pull/91026)
+
+| Condition on the supplier | Powers forced in n | Consequence |
+| --- | --- | --- |
+| r ≥ 32 | If 13 divides the successor of r², the favorable power 31² must be absent | The resulting loss exceeds the available margin, excluding 47, 73 and 83. [Proof](Early13.lean) |
+| r ≥ 97 | 29², 31², 41² | Neither 13 nor 29 divides 1 + r². This excludes 317 and 463. [Proof](FixedCore.lean) |
+| r ≥ 293 | 17⁴, 89², 149², 251² | The successors of the last three powers already supply four copies of 17. This excludes 353, 463 and 523. [Proof](NoSeventeen.lean) |
+| r ≥ 330 | 401² and 419² in addition to 41² | The two successors already supply both copies of 41. This excludes 337. [Proof](FortyOne.lean) |
+| r ≥ 390 | 37³, 179² and 401² in addition to 31² | The successors of 31², 179² and 401² supply all three copies of 37. This excludes 487. [Proof](ThirtySeven.lean) |
+
+The case where the other simple primes contribute more than the threshold remains open. The main Erdős problem asks whether there are finitely many unitary perfect numbers.
 
 ## Replay
 
-With Lean 4.33.1 and the project’s pinned Mathlib available, run the following command from this directory. The script verifies the four official source blobs before building them, then checks the four theorem declarations in `FixedCore.lean`.
+With Lean 4.33.1 and the project's pinned Mathlib available, run this from the directory containing the proof files. The script verifies the Git blobs of the four official reductions, rebuilds them, and compiles the twelve research modules including the final classification.
 
 ```sh
 python3 replay.py /path/to/open-math-agents /path/to/formal-conjectures

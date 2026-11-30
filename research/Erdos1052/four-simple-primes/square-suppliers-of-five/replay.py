@@ -41,9 +41,10 @@ def main():
             file = dest/"OMAReductions"/("R_"+target.replace(".","_")+".lean")
             file.write_bytes(raw)
             check(file)
-        proof = dest/"FixedCore.lean"
-        copyfile(HERE/"FixedCore.lean",proof)
-        check(proof)
+        for module in ('FixedCore', 'NoSeventeen', 'ThirtySeven', 'FortyOne', 'Early13', 'Triple', 'LowGain', 'ProgressionTail', 'SieveTail', 'RefinedEnvelope', 'SaturationRefined', 'Suppliers14'):
+            proof = dest/(module+".lean")
+            copyfile(HERE/proof.name,proof)
+            check(proof)
 
 if __name__ == "__main__":
     main()
