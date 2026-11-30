@@ -1,0 +1,40 @@
+{
+  "previous_commit": "94a4b84717acee3258f38a6573f6695512a485a4",
+  "dependency_release": "5ebbce1f9c5dc77b6294dc39571e2be9cf6fe870",
+  "prior_manifest_sha256": "876c2ff645333e79efffaa0cf8e42c0f48c10ce78bc1cd72247368b29fdbbdb5",
+  "theorem_sha256": "5e1beb6a9d424b159d6c6c9280c60837c6fc5c31519d048e5deda9bd1cac4282",
+  "checked_direct_imports": {
+    "SeedCutoff": {
+      "lean": "a3ec58c007cc2b64eddc91472fc1c1f481698552026549dfc33f7f5f19fb278b",
+      "olean": "e68dec601d92fc60bb9f2da064a6cda4f0e1ab861e8f96fb31c1fc4688eb8f22"
+    },
+    "ForcedProduct": {
+      "lean": "f8863a7a130109f6480001d172f4528fab1c51c1181f123c3232cca06c0113fb",
+      "olean": "05f796da304a7a4c15cd84477ed251f6f1dc80fd8471738b3eab61082a235962"
+    },
+    "Analytic15391": {
+      "lean": "8500e5853055a03cd44a7602f3c922cfed5fa725ebbd1fca55f50ab1b26595bd",
+      "olean": "13df93b10324ccfe71bd878264bbed89c021430686441f873f5dfecce1fb2961"
+    },
+    "Analytic15619": {
+      "lean": "af46873c2446139d9ad5618231f7f363aaf40e79204ce7b8d5844ba3633c170a",
+      "olean": "622c6d8c33980358b563e47b3cb6fe073a638f3f7d886c6cb6c28985dcdd769b"
+    },
+    "Analytic16651": {
+      "lean": "7dc85caaaef86f0391ad7beb80eeb22c82daad053ad1d8f00dedf54788735d5d",
+      "olean": "4e7b454c6231d502d3c0ac6811bbcefdc0e7716a6bb0b8617ff757df50e8365c"
+    },
+    "Analytic17029": {
+      "lean": "6c660fe23ed698e63d301196078c9945bb6d4bea58a3f2f0c9cbe02835884800",
+      "olean": "00f44ce26ed57ee049d4fc2ddddb29f2d30072b3248908f660afc1fd4b340f9c"
+    },
+    "Analytic17839": {
+      "lean": "555b467a55d0849548734ae63aac702feadd2a7ac76f5e119b9df44a485cd348",
+      "olean": "7c6eb2d7c0f1738d47207c644b1010f105378fe33571c6123feb05eb5cef9863"
+    },
+    "Analytic18121": {
+      "lean": "170a775d2e958abe258aeedf3e4dc24a2d861e0c613be11ad212881ef6ad67df",
+      "olean": "7a83d6f42b2f1fb4d3c8491bc94defb37bdd1c72645df4dc836749f6ab879806"
+    }
+  }
+}
