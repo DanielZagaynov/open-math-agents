@@ -26,6 +26,9 @@ with tempfile.TemporaryDirectory(prefix="a280443-") as scratch:
         ("A280443H1", repo / "proofs/oeis-a280443.R1.H1.lean"),
         ("Corollaries", here / "Corollaries.lean"),
         ("Parity", here / "Parity.lean"),
+        ("GaussBound", here / "GaussBound.lean"),
+        ("Endpoint", here / "Endpoint.lean"),
+        ("BernoulliCoprime", here / "BernoulliCoprime.lean"),
     ]
     for module, file in modules:
         src = folder / (module + ".lean")

@@ -1,4 +1,4 @@
-# Eight prime divisibility progressions for A280443
+# Prime divisibility of A280443
 
 Daniel Zagaynov, with OpenAI Codex.
 
@@ -16,6 +16,8 @@ For each prime in the table, the Lean theorem `eight_progressions` determines **
 | 101 | 50 | 8 |
 
 The theorem `sequence_avoids_all_finite_prime_families` proves that every finite list of primes misses arbitrarily late terms. One can choose an index congruent to 1 modulo each odd prime's period $(p-1)/2$. At this index the numerator is nonzero modulo each of those primes because the first coefficient is $1/2$. For the prime 2, the coefficient recurrence shows that $2^n n! c_n$ is always an odd integer, so 2 is absent from every reduced numerator. Whether every sufficiently late term has *some* prime divisor remains open.
+
+For every positive index $n$, the sequence term and the reduced numerator of its defining coefficient $c_n$ are both coprime to the denominator of the Bernoulli number $B_{2n}$. The theorem `prime_avoids_period_multiples` proves that an odd prime $p$ divides neither integer whenever $(p-1)/2$ divides $n$. For $p$ congruent to 1 modulo 4, the proof uses a quadratic character sum to rule out both signs of 1 for the relevant central binomial coefficient modulo $p$. Applying the von Staudt–Clausen theorem and the parity result gives `coprime_bernoulli_den`.
 
 The proof imports the general odd-prime coefficient criterion on this branch. It bounds the numerator polynomial's degree, proves the coefficient recurrence after one period, and checks the finite residue tables in Lean. [General coefficient criterion](https://github.com/DanielZagaynov/open-math-agents/blob/2b77dde0aa5b35d93df3808aef7d76a41293352f/proofs/oeis-a280443.R1.H1.lean)
 
