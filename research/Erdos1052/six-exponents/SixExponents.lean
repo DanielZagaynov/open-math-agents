@@ -1,7 +1,7 @@
 import OMAReductions.R_Erdos1052_erdos_1052_R1
 
 /-!
-# The exponent of each surviving repeated prime is divisible by 16
+# The exponent of each surviving repeated prime is divisible by 32 when z ≡ 2 (mod 3)
 
 For a fixed prime w dividing a unitary-perfect n, write v for its exponent
 in n. Every odd prime divisor of w^v+1 divides n. If 2^j divides v with
@@ -14,6 +14,11 @@ Each would require the unique exceptional prime z. For w = 16651 at j = 1,
 the prime 2293 would have to divide n to the first power, forcing the
 forbidden factor 37 of 2294. For w = 17839 at j = 0, the factor 5 would
 be supplied twice, since it already divides the component 19+1.
+
+For the additional branch assumption z ≡ 2 (mod 3), divisibility by 32 follows
+by ruling out w^16+1. The case w = 16651 uses two coprime factors congruent
+to 2 modulo 3. For w = 17839 and w = 18121 a forced simple prime would
+force the forbidden primes 199 and 6803, respectively.
 
 Daniel Zagaynov, with OpenAI Codex. The source-prime and exponent-lifting
 lemmas are reused from the other binary branch in official PR 133815.
@@ -200,6 +205,180 @@ theorem exponent_multiple {n z w : ℕ} (hu : Erdos1052.IsUnitaryPerfect n)
       exact lift_power (d:=8) hu wmem (q:=97) (by norm_num1) (by decide) (by decide +kernel) (nosmall 97 (by norm_num1) (by decide) (by decide)) h8
     exact h16
 
+private theorem prime_147593647 : Nat.Prime 147593647 := by
+  refine lucas_primality 147593647 (6 : ZMod 147593647) (by reduce_mod_char) (fun q hq hd => ?_)
+  have fac : 147593647 - 1 = [2^1, 3^2, 79^1, 271^1, 383^1].prod := by norm_num
+  rw [fac] at hd
+  obtain ⟨z,hz,hqz⟩ := (Prime.dvd_prod_iff hq.prime).mp hd
+  simp only [List.mem_cons, List.mem_nil_iff, or_false] at hz
+  rcases hz with rfl | rfl | rfl | rfl | rfl
+  · rw [(Nat.prime_dvd_prime_iff_eq hq (by norm_num1)).mp (hq.dvd_of_dvd_pow hqz)]
+    reduce_mod_char
+    decide
+  · rw [(Nat.prime_dvd_prime_iff_eq hq (by norm_num1)).mp (hq.dvd_of_dvd_pow hqz)]
+    reduce_mod_char
+    decide
+  · rw [(Nat.prime_dvd_prime_iff_eq hq (by norm_num1)).mp (hq.dvd_of_dvd_pow hqz)]
+    reduce_mod_char
+    decide
+  · rw [(Nat.prime_dvd_prime_iff_eq hq (by norm_num1)).mp (hq.dvd_of_dvd_pow hqz)]
+    reduce_mod_char
+    decide
+  · rw [(Nat.prime_dvd_prime_iff_eq hq (by norm_num1)).mp (hq.dvd_of_dvd_pow hqz)]
+    reduce_mod_char
+    decide
+
+private theorem prime_122207539717 : Nat.Prime 122207539717 := by
+  refine lucas_primality 122207539717 (2 : ZMod 122207539717) (by reduce_mod_char) (fun q hq hd => ?_)
+  have fac : 122207539717 - 1 = [2^2, 3^2, 23^1, 147593647^1].prod := by norm_num
+  rw [fac] at hd
+  obtain ⟨z,hz,hqz⟩ := (Prime.dvd_prod_iff hq.prime).mp hd
+  simp only [List.mem_cons, List.mem_nil_iff, or_false] at hz
+  rcases hz with rfl | rfl | rfl | rfl
+  · rw [(Nat.prime_dvd_prime_iff_eq hq (by norm_num1)).mp (hq.dvd_of_dvd_pow hqz)]
+    reduce_mod_char
+    decide
+  · rw [(Nat.prime_dvd_prime_iff_eq hq (by norm_num1)).mp (hq.dvd_of_dvd_pow hqz)]
+    reduce_mod_char
+    decide
+  · rw [(Nat.prime_dvd_prime_iff_eq hq (by norm_num1)).mp (hq.dvd_of_dvd_pow hqz)]
+    reduce_mod_char
+    decide
+  · rw [(Nat.prime_dvd_prime_iff_eq hq prime_147593647).mp (hq.dvd_of_dvd_pow hqz)]
+    reduce_mod_char
+    decide
+
+private theorem prime_547054927227072258531947 : Nat.Prime 547054927227072258531947 := by
+  refine lucas_primality 547054927227072258531947 (2 : ZMod 547054927227072258531947) (by reduce_mod_char) (fun q hq hd => ?_)
+  have fac : 547054927227072258531947 - 1 = [2^1, 19^1, 24107^1, 4886593^1, 122207539717^1].prod := by norm_num
+  rw [fac] at hd
+  obtain ⟨z,hz,hqz⟩ := (Prime.dvd_prod_iff hq.prime).mp hd
+  simp only [List.mem_cons, List.mem_nil_iff, or_false] at hz
+  rcases hz with rfl | rfl | rfl | rfl | rfl
+  · rw [(Nat.prime_dvd_prime_iff_eq hq (by norm_num1)).mp (hq.dvd_of_dvd_pow hqz)]
+    reduce_mod_char
+    decide
+  · rw [(Nat.prime_dvd_prime_iff_eq hq (by norm_num1)).mp (hq.dvd_of_dvd_pow hqz)]
+    reduce_mod_char
+    decide
+  · rw [(Nat.prime_dvd_prime_iff_eq hq (by norm_num1)).mp (hq.dvd_of_dvd_pow hqz)]
+    reduce_mod_char
+    decide
+  · rw [(Nat.prime_dvd_prime_iff_eq hq (by norm_num1)).mp (hq.dvd_of_dvd_pow hqz)]
+    reduce_mod_char
+    decide
+  · rw [(Nat.prime_dvd_prime_iff_eq hq prime_122207539717).mp (hq.dvd_of_dvd_pow hqz)]
+    reduce_mod_char
+    decide
+
+private theorem prime_2788142024302585555724262358081 : Nat.Prime 2788142024302585555724262358081 := by
+  refine lucas_primality 2788142024302585555724262358081 (14 : ZMod 2788142024302585555724262358081) (by reduce_mod_char) (fun q hq hd => ?_)
+  have fac : 2788142024302585555724262358081 - 1 = [2^6, 3^1, 5^1, 5309^1, 547054927227072258531947^1].prod := by norm_num
+  rw [fac] at hd
+  obtain ⟨z,hz,hqz⟩ := (Prime.dvd_prod_iff hq.prime).mp hd
+  simp only [List.mem_cons, List.mem_nil_iff, or_false] at hz
+  rcases hz with rfl | rfl | rfl | rfl | rfl
+  · rw [(Nat.prime_dvd_prime_iff_eq hq (by norm_num1)).mp (hq.dvd_of_dvd_pow hqz)]
+    reduce_mod_char
+    decide
+  · rw [(Nat.prime_dvd_prime_iff_eq hq (by norm_num1)).mp (hq.dvd_of_dvd_pow hqz)]
+    reduce_mod_char
+    decide
+  · rw [(Nat.prime_dvd_prime_iff_eq hq (by norm_num1)).mp (hq.dvd_of_dvd_pow hqz)]
+    reduce_mod_char
+    decide
+  · rw [(Nat.prime_dvd_prime_iff_eq hq (by norm_num1)).mp (hq.dvd_of_dvd_pow hqz)]
+    reduce_mod_char
+    decide
+  · rw [(Nat.prime_dvd_prime_iff_eq hq prime_547054927227072258531947).mp (hq.dvd_of_dvd_pow hqz)]
+    reduce_mod_char
+    decide
+
+
+private theorem exclude_pair {n w : ℕ} (hu : Erdos1052.IsUnitaryPerfect n)
+    (wmem : w∈n.primeFactors)
+    (unique : ∀ q, q.Prime → q≠2 → q≠5 → q%3=2 → q∣n → q=z)
+    (h16 : 16∣n.factorization w) (a b : ℕ)
+    (ha : a∣w^16+1) (hb : b∣w^16+1) (ha3 : a%3=2) (hb3 : b%3=2)
+    (ha2 : ¬2∣a) (hb2 : ¬2∣b) (ha5 : ¬5∣a) (hb5 : ¬5∣b)
+    (hab : a.Coprime b) : 32∣n.factorization w := by
+  obtain ⟨t,ht⟩ := h16
+  by_contra no
+  have odd : Odd t := ⟨t/2, by omega⟩
+  have lift := odd.nat_add_dvd_pow_add_pow (w^16) 1
+  simp only [one_pow, ←pow_mul, ←ht] at lift
+  have shared (m : ℕ) (h3 : m%3=2) (h2 : ¬2∣m) (h5 : ¬5∣m)
+      (hm : m∣w^16+1) : z.Prime ∧ z∣m := by
+    obtain ⟨q,hq,hr,hd⟩ := prime_factor_two_mod_three m h3
+    have ne2 : q≠2 := fun he => h2 (he ▸ hd)
+    have ne5 : q≠5 := fun he => h5 (he ▸ hd)
+    have hq2 := fun (h : q∣2) => ne2 ((Nat.prime_dvd_prime_iff_eq hq Nat.prime_two).mp h)
+    have eq := unique q hq ne2 ne5 hr (force_prime hu wmem hq hq2 (hd.trans (hm.trans lift)))
+    exact eq ▸ ⟨hq,hd⟩
+  obtain ⟨hp, d1⟩ := shared a ha3 ha2 ha5 ha
+  obtain ⟨_, d2⟩ := shared b hb3 hb2 hb5 hb
+  exact hp.not_dvd_one (by simpa only [hab.gcd_eq_one] using Nat.dvd_gcd d1 d2)
+
+set_option maxHeartbeats 1000000 in
+theorem exponent_multiple_32 {n z w : ℕ} (hu : Erdos1052.IsUnitaryPerfect n)
+    (supp : ∀ q, q∈({3967,z,w} : Finset ℕ) ↔ q.Prime ∧ q≠2 ∧ q^2∣n)
+    (hz : 2097153≤z) (hz3 : z%3=2) (h19 : 19∣n)
+    (small : ∀ q : ℕ, q.Prime → q∣n → q<2224 →
+      q=2 ∨ q=3 ∨ q=5 ∨ q=7 ∨ q=19 ∨ q=31 ∨ q=223 ∨ q=607)
+    (oddEx : ∀ q : ℕ, q.Prime → q≠2 → q≠5 → q%3=2 → q∣n →
+      q∈({3967,z,w} : Finset ℕ))
+    (hw : w∈({15391,15619,16651,17029,17839,18121} : Finset ℕ)) :
+    32 ∣ n.factorization w := by
+  have h16 := exponent_multiple hu supp hz h19 small oddEx hw
+  have wmem : w∈n.primeFactors := by
+    obtain ⟨hp,_,hd⟩ := (supp w).mp (by simp)
+    exact Nat.mem_primeFactors.mpr ⟨hp,(dvd_pow_self _ (by decide : 2≠0)).trans hd,hu.2.ne'⟩
+  have wrange : w<19000 ∧ w%3=1 := by
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hw
+    constructor <;> omega
+  have unique (q : ℕ) (hq : q.Prime) (h2 : q≠2) (h5 : q≠5)
+      (hr : q%3=2) (hd : q∣n) : q=z := by
+    have exc := oddEx q hq h2 h5 hr hd
+    simp only [Finset.mem_insert, Finset.mem_singleton] at exc
+    omega
+  have bounded (q : ℕ) (hq : q.Prime) (h2 : q≠2) (h5 : q≠5)
+      (hr : q%3=2) (hlt : q<2097153) : ¬q∣n := by
+    intro hd
+    have := unique q hq h2 h5 hr hd
+    omega
+  have successor (p q : ℕ) (hp : p.Prime) (hp3 : p%3=1) (large : 19000<p)
+      (hq : q.Prime) (hq2 : ¬q∣2) (hd : q∣p+1) (no : ¬q∣n) : ¬p∣n := by
+    intro h
+    have hp1 := hp.factorization_pos_of_dvd hu.2.ne' h
+    have hi : ¬2≤n.factorization p := by
+      intro h2
+      have exc := (supp p).mpr ⟨hp, by omega, (hp.pow_dvd_iff_le_factorization hu.2.ne').mpr h2⟩
+      simp only [Finset.mem_insert, Finset.mem_singleton] at exc
+      omega
+    have he : n.factorization p=1 := by omega
+    apply no
+    exact force_prime hu (Nat.mem_primeFactors.mpr ⟨hp,h,hu.2.ne'⟩) hq hq2 (by simpa [he] using hd)
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hw
+  rcases hw with rfl | rfl | rfl | rfl | rfl | rfl
+  · exact lift_power (d:=16) hu wmem (q:=93281) (by norm_num1) (by decide) (by decide +kernel)
+      (bounded _ (by norm_num1) (by decide) (by decide) (by decide) (by decide)) h16
+  · exact lift_power (d:=16) hu wmem (q:=193) (by norm_num1) (by decide) (by decide +kernel)
+      (fun h => by have := small 193 (by norm_num1) h (by decide); omega) h16
+  · exact exclude_pair hu wmem unique h16 2283551496024737 7645472447676500798172042658356093438382230007790273
+      (by decide +kernel) (by decide +kernel) (by decide) (by decide) (by decide) (by decide)
+      (by decide) (by decide) (by decide +kernel)
+  · exact lift_power (d:=16) hu wmem (q:=45569) (by norm_num1) (by decide) (by decide +kernel)
+      (bounded _ (by norm_num1) (by decide) (by decide) (by decide) (by decide)) h16
+  · have no199 : ¬199∣n := fun h => by have := small 199 (by norm_num1) h (by decide); omega
+    exact lift_power (d:=16) hu wmem (q:=2788142024302585555724262358081) prime_2788142024302585555724262358081
+      (by decide) (by decide +kernel) (successor _ 199 prime_2788142024302585555724262358081
+        (by decide) (by decide) (by norm_num1) (by decide) (by decide +kernel) no199) h16
+  · have no6803 := bounded 6803 (by norm_num1) (by decide) (by decide) (by decide) (by decide)
+    exact lift_power (d:=16) hu wmem (q:=2108929) (by norm_num1) (by decide) (by decide +kernel)
+      (successor _ 6803 (by norm_num1) (by decide) (by decide) (by norm_num1) (by decide) (by decide) no6803) h16
+
 end Erdos1052SixExponents
 
 #print axioms Erdos1052SixExponents.exponent_multiple
+
+#print axioms Erdos1052SixExponents.exponent_multiple_32
