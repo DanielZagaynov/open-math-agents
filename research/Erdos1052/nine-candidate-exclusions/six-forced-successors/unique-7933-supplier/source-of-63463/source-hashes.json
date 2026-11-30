@@ -1,0 +1,59 @@
+{
+  "signed_parent": "0582b09c1e6f6ed83920743e37838dff0428b87e",
+  "prior_files": {
+    "research/Erdos1052/nine-candidate-exclusions/six-forced-successors/closure_source.py": "e3a47f697c12239b4816a017f655b8fd7815098633ed92f48c43903b5de15723",
+    "research/Erdos1052/nine-candidate-exclusions/six-forced-successors/source-hashes.json": "876c2ff645333e79efffaa0cf8e42c0f48c10ce78bc1cd72247368b29fdbbdb5",
+    "research/Erdos1052/nine-candidate-exclusions/six-forced-successors/unique-7933-supplier/source-hashes.json": "7e19b2f056e007ab03a1ec8565f9fbe47cec6e884b595639c3247647af02256d",
+    "research/Erdos1052/nine-candidate-exclusions/six-forced-successors/unique-7933-supplier/Supplier7933.lean": "5e1beb6a9d424b159d6c6c9280c60837c6fc5c31519d048e5deda9bd1cac4282",
+    "research/Erdos1052/nine-candidate-exclusions/six-forced-successors/unique-7933-supplier/LastSupplier15391.lean": "3bb350b4121e7052a820367d6e452fc36200befa8b5f92c25b4238f2f862a499"
+  },
+  "modules": {
+    "LargeDonorMinimum": {
+      "sha256": "abd869091c6dd35ccb14cfc18866aec24579c68e80507466562c89a610c4b1c0",
+      "reports": [
+        "Erdos1052LargeDonor.minimum_of_descent"
+      ]
+    },
+    "LargeDonorCore": {
+      "sha256": "cf7f830c3d7b6e1873f03aec88567f59cf24287df430e34754ff75d3169a7b03",
+      "reports": [
+        "Erdos1052LargeDonor.localize"
+      ]
+    },
+    "LargeDonorExists": {
+      "sha256": "5792e0b193903f22f1722bc535d221a0db44235031b51798c8d44518cf22191a",
+      "reports": [
+        "Erdos1052LargeDonor.exists_ordinary_source"
+      ]
+    },
+    "LargeDonorParity": {
+      "sha256": "64356e14f2cf1706eb4d2b1ec5ba7c0c244d84e1047606c9fb13d5d189a55feb",
+      "reports": [
+        "Erdos1052LargeDonor.exponent_even"
+      ]
+    },
+    "LargeDonorCases": {
+      "sha256": "d583bdca29bdca491dd61de9b6760cec6ed40facacd2307accf066e0ffb1b434",
+      "reports": [
+        "Erdos1052LargeDonor.Full15391.menu",
+        "Erdos1052LargeDonor.Full15619.menu",
+        "Erdos1052LargeDonor.Full16651.menu",
+        "Erdos1052LargeDonor.Full17029.menu",
+        "Erdos1052LargeDonor.Full17839.menu",
+        "Erdos1052LargeDonor.Full18121.menu"
+      ]
+    },
+    "LargeDonorConflicts": {
+      "sha256": "2f41d6601476e2bd777d3ae666f0c3d44263598e360ea954a9f1206184f7acfa",
+      "reports": [
+        "Erdos1052LargeDonor.excluded_three_donors"
+      ]
+    },
+    "LargeDonorWitness": {
+      "sha256": "9f1bc200e94a7b9a76c54903e8db27cccef5e849da5a656981b1abd0259428d9",
+      "reports": [
+        "Erdos1052LargeDonor.source_menu"
+      ]
+    }
+  }
+}
