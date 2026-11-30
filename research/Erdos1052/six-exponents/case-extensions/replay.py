@@ -13,7 +13,10 @@ args = parser.parse_args()
 project = args.project.resolve()
 files = Path(__file__).resolve().parent
 parent = args.oma.resolve() / "reductions/Erdos1052.erdos_1052.R1.lean"
-order = ["PriorBounds", "CaseLifts", "WitnessLifts", "LastCase"]
+order = [
+    "PriorBounds", "CaseLifts", "WitnessLifts", "LastCase", "Constants",
+    "PockPrimes", "PockOrders", "Obstruction", "CompleteBounds", "FullExponents",
+]
 
 with TemporaryDirectory(prefix="erdos1052-exponents-") as tmp:
     scratch = Path(tmp)
@@ -28,6 +31,7 @@ with TemporaryDirectory(prefix="erdos1052-exponents-") as tmp:
     env = dict(os.environ)
     env["LEAN_PATH"] = str(scratch) + (os.pathsep + env["LEAN_PATH"] if env.get("LEAN_PATH") else "")
     for source in sources:
+        print("Checking", source.stem, flush=True)
         subprocess.run(["lake", "env", "lean", "--root=" + str(scratch),
                         "-o", str(source.with_suffix(".olean")), str(source)],
                        check=True, cwd=project, env=env)
