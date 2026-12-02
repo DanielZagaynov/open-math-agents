@@ -51,3 +51,5 @@ python3 independent_repeat_audit.py repeat-search-11-17-197-p1000.json repeat-au
 Run `python3 audit_cubes.py` for the independent rational and integer verification of the four inequalities at 37 and 67.
 
 If 173 supplies five and just one further odd-exponent component remains after the four core primes and the cubes at 37 and 67, every prime congruent to three modulo four satisfies an exact valuation identity. When the remaining component is repeated, its base is five modulo eight and its shift is divisible by an explicit 36-digit integer. [Proofs, numerical checks and finite local constructions](Repeated173.md)
+
+**The singleton case at 173 is now excluded.** Besides 37 and 67, there are at least two further odd-exponent primes, one congruent to seven modulo twelve. When the simple odd primes are exactly the core, at least four repeated odd primes have odd exponent. All four-core solutions at binary exponent at least 24 also have an exterior odd-exponent source congruent to one modulo twelve. [Lean theorems and derivation](FourCoreExterior.md)
