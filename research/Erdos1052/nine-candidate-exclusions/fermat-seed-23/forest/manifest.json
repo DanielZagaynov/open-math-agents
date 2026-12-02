@@ -1,0 +1,20 @@
+{
+  "lean": "4.33.1",
+  "sha256": {
+    "OMAReductions/R_Erdos1052_erdos_1052_R1": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0",
+    "Seed23Repeat": "5d767ab4d5f0ca1f1748c728da40848b1fa542982a2fcd8503d6dabb2027214a",
+    "Seed23Donor": "ddc9a250543a632db4400da6377d62e971a2faa2c4df639c840ef3816590cb8b",
+    "RootedCut": "4dd9b5be3f13eaf3216c141fc3d33af76ec3c4bbda77ba8d85f4c5eb095adc46",
+    "UnitaryCut": "852be38933cb0d4f9500e5618d330f2911c94357d97324d5556f1fabc16ae3f7",
+    "CutBox": "5b61789251c0a5bc38de01679f0c4f79ed6257aba4de895d84e6f22653567f09",
+    "CutStrict": "1e6ac2595bc08c7753ffb09f5dc6bf9bf20ead33e85ab5e46d2127611521626f",
+    "CutNumerics": "3dbbc99bf9f0303b99395604f3da72bec750ce4ab51b115f4893666effe89284",
+    "CutGroups": "ef5d2c179316198f0461ed35149490fc321b3e23a8de1cf7edd1f50257d33420",
+    "CutAccounting": "319d4e3fdb039a8727961211a3d28f5a022eaff019b3f9b954ed9aa5abcef947",
+    "Seed23Forest": "8fafb3774fa372537e4ec776eceff171870c5f087116dde33c8edc9ddd06ad15",
+    "Seed23Outside": "f2e7fbbc2984bd84f951448dd2fe017e89fbb0cfe257601384b6ba45adeb551a",
+    "WCutNumerics": "8cf79259f9dc4e15bccc86ab1dab24f11d3efe97d52c51cccb39182f9340984a",
+    "WForest": "3bce2784edfb1f8ea60afe42daa2462abebfddf116e3b7fe8313b9987eb40500",
+    "Seed23WForest": "a3b9e7fb783643f3c830278f5b87d0e9e21d6bf55d2c6988ebf8b351c1f2085b"
+  }
+}
