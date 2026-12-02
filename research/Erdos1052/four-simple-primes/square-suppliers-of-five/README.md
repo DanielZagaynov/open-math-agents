@@ -12,6 +12,8 @@ If 197 occurred at exponent two, valuation balance would force a loss of at leas
 
 Under the same hypotheses, at least **twelve distinct odd primes** have squares dividing `n`. For a supplier of 37 or larger, six forced repeated primes leave at most five further factors if the total is at most eleven. Bounding those five factors makes the normalized divisor sum strictly less than 2. For the suppliers 23 and 17 the proof also tracks the prime factors forced by each selected prime power. The remaining choices contradict the divisor sum, the available exponent of a prime, or the assumed count of repeated odd primes. [Twelve-repeat theorem](Twelve.lean) · [Suppliers other than 17](Supplier23Twelve.lean) · [Case analysis at 17](SeventeenPositiveTree.lean) · [Earlier eight-repeat theorem](Eight.lean)
 
+If the square supplier is **173**, then **37 and 67 each occur to exponent exactly three**. The two forced cubes and the four simple core primes leave at least one more prime of odd exponent. When 3, 5, 7 and 13 are the only simple odd primes, this forces a third repeated odd prime of odd exponent. If the only remaining odd-exponent prime is a simple prime t, then 67,383,737,135,846 divides t + 1. The proof uses four exact valuation bounds and the full unitary divisor identity. [Theorem](CubeClose173.lean) · [Global parity argument](GlobalTwoSquares.lean) · [Required divisor](CubeSingleDonor.lean)
+
 The upper bound on the supplier is 222. Square factors in the tail of the Euler product can occupy only four residue classes modulo 30. A separate comparison at 17 and 37 accounts for prime powers whose successors have already supplied all the available copies of these primes. Combining these bounds eliminates eleven further entries from the intermediate list of 25. [Residue-class bound](SieveTail.lean) · [Euler product estimate](RefinedEnvelope.lean) · [Proof of the cutoff](SaturationRefined.lean) · [Intermediate list of 25](LowGain.lean)
 
 The official reduction supplied an initial list of 38. Three disjoint groups of prime powers each force a loss in the Euler product. Their combined effect bounds the supplier by 393 and excludes seven entries. Six further bases at or below 393 fail the valuation tests below. [Proof of the cutoff](Triple.lean) · [Initial reduction #150900](https://github.com/lefttosolve2/open-math-agents/pull/150900) · [Fiorenzo Parascandolo's Euler-product estimate](https://github.com/lefttosolve2/open-math-agents/pull/91026)
@@ -45,3 +47,5 @@ For an independent arithmetic check of the repeat-count decision tree, run the f
 ```sh
 python3 independent_repeat_audit.py repeat-search-11-17-197-p1000.json repeat-audit.json
 ```
+
+Run `python3 audit_cubes.py` for the independent rational and integer verification of the four inequalities at 37 and 67.
