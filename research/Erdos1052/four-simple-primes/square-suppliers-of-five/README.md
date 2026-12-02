@@ -10,7 +10,7 @@ Let `n` be a unitary perfect number in which 3, 5, 7 and 13 each have exponent o
 
 If 197 occurred at exponent two, valuation balance would force a loss of at least 23,564,000 units in the normalized product. An independent upper bound puts the loss strictly below that number. Each unit is one trillionth. Splitting on prime-power conditions at 37, 17, and 53 gives four cases. In each case, an integer-weighted sum of valuation inequalities gives the required lower bound. [Lean proof](Close197.lean) · [Analytic upper bound](Cost197.lean) · [Exact integer certificate](dual197-certificate.json)
 
-Under the same hypotheses, at least **eight distinct odd primes** have squares dividing `n`. The proof first forces 11² and a repeated divisor of its successor. A bound of seven repeated odd primes leaves too few additional factors for the normalized unitary divisor sum to reach 2 in each remaining case. [Lean theorem](Eight.lean) · [Product estimates](EightCases.lean) · [Preliminary bound](Seven.lean)
+Under the same hypotheses, at least **twelve distinct odd primes** have squares dividing `n`. For a supplier of 37 or larger, six forced repeated primes leave at most five further factors if the total is at most eleven. Bounding those five factors makes the normalized divisor sum strictly less than 2. For the suppliers 23 and 17 the proof also tracks the prime factors forced by each selected prime power. The remaining choices contradict the divisor sum, the available exponent of a prime, or the assumed count of repeated odd primes. [Twelve-repeat theorem](Twelve.lean) · [Suppliers other than 17](Supplier23Twelve.lean) · [Case analysis at 17](SeventeenPositiveTree.lean) · [Earlier eight-repeat theorem](Eight.lean)
 
 The upper bound on the supplier is 222. Square factors in the tail of the Euler product can occupy only four residue classes modulo 30. A separate comparison at 17 and 37 accounts for prime powers whose successors have already supplied all the available copies of these primes. Combining these bounds eliminates eleven further entries from the intermediate list of 25. [Residue-class bound](SieveTail.lean) · [Euler product estimate](RefinedEnvelope.lean) · [Proof of the cutoff](SaturationRefined.lean) · [Intermediate list of 25](LowGain.lean)
 
@@ -38,4 +38,10 @@ The finite valuation certificate also has an independent Python replay using exa
 
 ```sh
 python3 replay_197_certificate.py
+```
+
+For an independent arithmetic check of the repeat-count decision tree, run the following command in Python with SymPy installed. It writes the per-supplier counts and verifies each branch using exact fractions.
+
+```sh
+python3 independent_repeat_audit.py repeat-search-11-17-197-p1000.json repeat-audit.json
 ```
