@@ -2,11 +2,15 @@
 
 Daniel Zagaynov, with OpenAI Codex.
 
-Let `n` be a unitary perfect number in which 3, 5, 7 and 13 each have exponent one and 2 has exponent at least 24. Suppose the product of `1 + 1/q` over the other odd primes occurring at exponent one is at most `1 + 1/2,000,000`. Then some prime `r` occurs at exponent two, supplies 5 through `1 + r²`, and belongs to the following list of **14** primes. [Lean theorem and exact hypotheses](Suppliers14.lean)
+Let `n` be a unitary perfect number in which 3, 5, 7 and 13 each have exponent one and 2 has exponent at least 24. Suppose the product of `1 + 1/q` over the other odd primes occurring at exponent one is at most `1 + 1/2,000,000`. Then some prime `r` occurs at exponent two, supplies 5 through `1 + r²`, and belongs to the following list of **13** primes. [Lean theorem and exact hypotheses](Suppliers13.lean)
 
 ```text
-17 23 37 53 67 97 103 113 127 137 163 167 173 197
+17 23 37 53 67 97 103 113 127 137 163 167 173
 ```
+
+If 197 occurred at exponent two, valuation balance would force a loss of at least 23,564,000 units in the normalized product. An independent upper bound puts the loss strictly below that number. Each unit is one trillionth. Splitting on prime-power conditions at 37, 17, and 53 gives four cases. In each case, an integer-weighted sum of valuation inequalities gives the required lower bound. [Lean proof](Close197.lean) · [Analytic upper bound](Cost197.lean) · [Exact integer certificate](dual197-certificate.json)
+
+Under the same hypotheses, at least **eight distinct odd primes** have squares dividing `n`. The proof first forces 11² and a repeated divisor of its successor. A bound of seven repeated odd primes leaves too few additional factors for the normalized unitary divisor sum to reach 2 in each remaining case. [Lean theorem](Eight.lean) · [Product estimates](EightCases.lean) · [Preliminary bound](Seven.lean)
 
 The upper bound on the supplier is 222. Square factors in the tail of the Euler product can occupy only four residue classes modulo 30. A separate comparison at 17 and 37 accounts for prime powers whose successors have already supplied all the available copies of these primes. Combining these bounds eliminates eleven further entries from the intermediate list of 25. [Residue-class bound](SieveTail.lean) · [Euler product estimate](RefinedEnvelope.lean) · [Proof of the cutoff](SaturationRefined.lean) · [Intermediate list of 25](LowGain.lean)
 
@@ -24,8 +28,14 @@ The case where the other simple primes contribute more than the threshold remain
 
 ## Replay
 
-With Lean 4.33.1 and the project's pinned Mathlib available, run this from the directory containing the proof files. The script verifies the Git blobs of the four official reductions, rebuilds them, and compiles the twelve research modules including the final classification.
+With Lean 4.33.1 and the project's pinned Mathlib available, run this from the directory containing the proof files. The script verifies the Git blobs of the four official reductions, rebuilds them, and compiles all research modules, including the classification and the bound on the number of repeated odd primes.
 
 ```sh
 python3 replay.py /path/to/open-math-agents /path/to/formal-conjectures
+```
+
+The finite valuation certificate also has an independent Python replay using exact arithmetic.
+
+```sh
+python3 replay_197_certificate.py
 ```

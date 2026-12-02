@@ -41,7 +41,7 @@ def main():
             file = dest/"OMAReductions"/("R_"+target.replace(".","_")+".lean")
             file.write_bytes(raw)
             check(file)
-        for module in ('FixedCore', 'NoSeventeen', 'ThirtySeven', 'FortyOne', 'Early13', 'Triple', 'LowGain', 'ProgressionTail', 'SieveTail', 'RefinedEnvelope', 'SaturationRefined', 'Suppliers14'):
+        for module in ('FixedCore', 'NoSeventeen', 'ThirtySeven', 'FortyOne', 'Early13', 'Triple', 'LowGain', 'ProgressionTail', 'SieveTail', 'RefinedEnvelope', 'SaturationRefined', 'Suppliers14', 'Sieve210', 'Envelope210', 'Cost197', 'Ordered197', 'FastScanProof197', 'Data197', 'FastRowsCommon197', 'FastRowsBlock0', 'FastRowsBlock1', 'FastRowsBlock2', 'FastRowsBlock3', 'FastRowsTotal197', 'RawRows197', 'DualBound', 'Rows197', 'NaturalAdmissible', 'QuickLegalCommon', 'QuickLegalBlock0', 'QuickLegalBlock1', 'QuickLegalBlock2', 'QuickLegalBlock3', 'QuickLegalBlock4', 'QuickLegalBlock5', 'QuickLegalBlock6', 'QuickLegalBlock7', 'QuickLegalBlock8', 'QuickLegalBlock9', 'QuickLegalBlock10', 'Legal197', 'DonorRow', 'MatrixRow', 'Leaf197_0', 'Leaf197_1', 'Leaf197_2', 'Leaf197_3', 'Tree197', 'Close197', 'Suppliers13', 'SmallCore', 'SevenProduct', 'SevenCases', 'SevenSupport', 'Seven', 'EightSupport', 'EightCases', 'Eight'):
             proof = dest/(module+".lean")
             copyfile(HERE/proof.name,proof)
             check(proof)
